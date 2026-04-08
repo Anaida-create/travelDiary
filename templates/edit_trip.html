@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Редактировать{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8"><div class="card">
+    <div class="card-header bg-primary text-white"><h4 class="mb-0"><i class="fas fa-edit"></i> Редактировать путешествие</h4></div>
+    <div class="card-body">
+        {% if trip.images %}<div class="mb-3"><label class="form-label">Текущие изображения</label><div class="row">{% for image in trip.images %}<div class="col-md-3 mb-2"><div class="position-relative"><img src="{{ url_for('static', filename=image.image_path) }}" class="img-thumbnail" style="height: 100px; object-fit: cover;"><a href="{{ url_for('delete_image', trip_id=trip.id, image_id=image.id) }}" class="btn btn-danger btn-sm position-absolute top-0 end-0" onclick="return confirm('Удалить?')">×</a></div></div>{% endfor %}</div></div>{% endif %}
+        <form method="POST" enctype="multipart/form-data">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">{{ form.title.label(class="form-label") }}{{ form.title(class="form-control") }}{% for error in form.title.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}</div>
+            <div class="mb-3">{{ form.location.label(class="form-label") }}{{ form.location(class="form-control") }}{% for error in form.location.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}</div>
+            <div class="mb-3">{{ form.description.label(class="form-label") }}{{ form.description(class="form-control", rows=5) }}{% for error in form.description.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}</div>
+            <div class="row"><div class="col-md-6"><div class="mb-3">{{ form.cost.label(class="form-label") }}{{ form.cost(class="form-control") }}{% for error in form.cost.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}</div></div></div>
+            <div class="mb-3">{{ form.cultural_sites.label(class="form-label") }}{{ form.cultural_sites(class="form-control", rows=3) }}{% for error in form.cultural_sites.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}</div>
+            <div class="mb-3">{{ form.places_to_visit.label(class="form-label") }}{{ form.places_to_visit(class="form-control", rows=3) }}{% for error in form.places_to_visit.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}</div>
+            <div class="row">
+                <div class="col-md-3"><div class="mb-3">{{ form.transport_rating.label(class="form-label") }}{{ form.transport_rating(class="form-select") }}</div></div>
+                <div class="col-md-3"><div class="mb-3">{{ form.safety_rating.label(class="form-label") }}{{ form.safety_rating(class="form-select") }}</div></div>
+                <div class="col-md-3"><div class="mb-3">{{ form.crowding_rating.label(class="form-label") }}{{ form.crowding_rating(class="form-select") }}</div></div>
+                <div class="col-md-3"><div class="mb-3">{{ form.vegetation_rating.label(class="form-label") }}{{ form.vegetation_rating(class="form-select") }}</div></div>
+            </div>
+            <div class="mb-3">{{ form.images.label(class="form-label") }}{{ form.images(class="form-control") }}{% for error in form.images.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}<small class="text-muted">Добавить новые изображения</small></div>
+            <div class="mb-3 form-check">{{ form.is_public(class="form-check-input") }}{{ form.is_public.label(class="form-check-label") }}</div>
+            <div class="d-grid">{{ form.submit(class="btn btn-primary") }}</div>
+        </form>
+    </div>
+</div></div></div>
+{% endblock %}

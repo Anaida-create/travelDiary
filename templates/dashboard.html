@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Мой дневник{% endblock %}
+{% block content %}
+<div class="row mb-4"><div class="col-12"><h2><i class="fas fa-tachometer-alt"></i> Мой дневник путешествий</h2><hr><a href="{{ url_for('add_trip') }}" class="btn btn-success"><i class="fas fa-plus"></i> Добавить путешествие</a></div></div>
+<div class="row">
+    {% if trips %}
+        {% for trip in trips %}
+            <div class="col-md-6 mb-4"><div class="card"><div class="card-body">
+                <h5 class="card-title">{{ trip.title }}</h5>
+                <p class="card-text text-muted"><i class="fas fa-map-marker-alt"></i> {{ trip.location }}</p>
+                <p class="card-text">{{ trip.description[:150] }}{% if trip.description|length > 150 %}...{% endif %}</p>
+                <div>{% if trip.is_public %}<span class="badge bg-success">Публичный</span>{% else %}<span class="badge bg-secondary">Приватный</span>{% endif %}
+                <span class="badge bg-info">{{ trip.created_at.strftime('%d.%m.%Y') }}</span>{% if trip.cost %}<span class="badge bg-warning">${{ trip.cost }}</span>{% endif %}</div>
+                <a href="{{ url_for('view_trip', trip_id=trip.id) }}" class="btn btn-primary btn-sm">Просмотр</a>
+                <a href="{{ url_for('edit_trip', trip_id=trip.id) }}" class="btn btn-secondary btn-sm">Редактировать</a>
+                <a href="{{ url_for('delete_trip', trip_id=trip.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Вы уверены?')">Удалить</a>
+            </div></div></div>
+        {% endfor %}
+    {% else %}<div class="col-12"><div class="alert alert-info text-center">У вас пока нет путешествий. <a href="{{ url_for('add_trip') }}">Добавьте первое!</a></div></div>{% endif %}
+</div>
+{% endblock %}
